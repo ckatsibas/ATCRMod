@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "atcrmod:block/cracked_hardened_bricks_tiles",
+    "side": "atcrmod:block/cracked_hardened_bricks_tiles",
+    "top": "atcrmod:block/cracked_hardened_bricks_tiles"
+  }
+}

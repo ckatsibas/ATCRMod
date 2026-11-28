@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "atcrmod:block/hardened_bricks"
+    }
+  }
+}

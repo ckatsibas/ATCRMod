@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "atcrmod:block/mossy_hardened_bricks_tiles",
+    "side": "atcrmod:block/mossy_hardened_bricks_tiles",
+    "top": "atcrmod:block/mossy_hardened_bricks_tiles"
+  }
+}

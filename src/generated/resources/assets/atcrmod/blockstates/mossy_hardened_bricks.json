@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "atcrmod:block/mossy_hardened_bricks_1"
+      },
+      {
+        "model": "atcrmod:block/mossy_hardened_bricks_2"
+      }
+    ]
+  }
+}

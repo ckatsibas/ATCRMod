@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "atcrmod:block/cracked_hardened_bricks_1"
+  }
+}

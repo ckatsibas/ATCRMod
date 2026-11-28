@@ -29,6 +29,24 @@
     "atcrmod:ruined_stone_bricks_wall",
     "atcrmod:ruined_mossy_cobblestone_wall",
     "atcrmod:ruined_mossy_stone_bricks_wall",
-    "atcrmod:ruined_cracked_stone_bricks_wall"
+    "atcrmod:ruined_cracked_stone_bricks_wall",
+    "atcrmod:hardened_bricks",
+    "atcrmod:cracked_hardened_bricks",
+    "atcrmod:mossy_hardened_bricks",
+    "atcrmod:hardened_bricks_tiles",
+    "atcrmod:cracked_hardened_bricks_tiles",
+    "atcrmod:mossy_hardened_bricks_tiles",
+    "atcrmod:hardened_bricks_stairs",
+    "atcrmod:hardened_bricks_slab",
+    "atcrmod:hardened_bricks_wall",
+    "atcrmod:hardened_bricks_tiles_stairs",
+    "atcrmod:hardened_bricks_tiles_slab",
+    "atcrmod:hardened_bricks_tiles_wall",
+    "atcrmod:cracked_hardened_bricks_tiles_stairs",
+    "atcrmod:cracked_hardened_bricks_tiles_slab",
+    "atcrmod:cracked_hardened_bricks_tiles_wall",
+    "atcrmod:mossy_hardened_bricks_tiles_stairs",
+    "atcrmod:mossy_hardened_bricks_tiles_slab",
+    "atcrmod:mossy_hardened_bricks_tiles_wall"
   ]
 }

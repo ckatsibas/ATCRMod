@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "atcrmod:block/cracked_hardened_bricks_1"
+      },
+      {
+        "model": "atcrmod:block/cracked_hardened_bricks_2"
+      }
+    ]
+  }
+}

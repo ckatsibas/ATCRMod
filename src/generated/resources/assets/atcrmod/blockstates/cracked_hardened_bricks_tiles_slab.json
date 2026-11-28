@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "atcrmod:block/cracked_hardened_bricks_tiles_slab"
+    },
+    "type=double": {
+      "model": "atcrmod:block/cracked_hardened_bricks_tiles"
+    },
+    "type=top": {
+      "model": "atcrmod:block/cracked_hardened_bricks_tiles_slab_top"
+    }
+  }
+}

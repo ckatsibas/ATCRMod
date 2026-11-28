@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import static net.minecraft.client.data.models.BlockModelGenerators.*;
+import static net.minecraft.client.data.models.BlockModelGenerators.variants;
 
 public class ATCRModelProvider extends ModelProvider {
     public ATCRModelProvider(PackOutput output, String modId) {
@@ -73,13 +74,14 @@ public class ATCRModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ATCRItems.SILVER_ARMOR_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ATCRItems.SILVER_ARMOR_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ATCRItems.SILVER_ARMOR_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ATCRItems.HARDENED_BRICK.get(), ModelTemplates.FLAT_ITEM);
 
         /*BLOCKS*/
         blockModels.createTrivialCube(ATCRBlocks.STEEL_BLOCK.get());
         blockModels.createTrivialCube(ATCRBlocks.SILVER_ORE.get());
         blockModels.createTrivialCube(ATCRBlocks.SILVER_DEEPSLATE_ORE.get());
         blockModels.family(ATCRBlocks.GRASSY_COBBLESTONE.get()).stairs(ATCRBlocks.GRASSY_COBBLESTONE_STAIRS.get()).slab(ATCRBlocks.GRASSY_COBBLESTONE_SLAB.get()).wall(ATCRBlocks.GRASSY_COBBLESTONE_WALL.get());
-        createPoweredBlock(blockModels, ATCRBlocks.POWERED_FURNACE.get(), TexturedModel.ORIENTABLE, blockModels.modelOutput);
+        createPoweredBlock(ATCRBlocks.POWERED_FURNACE.get(), blockModels, TexturedModel.ORIENTABLE, blockModels.modelOutput);
         blockModels.createTrivialCube(ATCRBlocks.CLUSTER_OF_RED.get());
         blockModels.createTrivialCube(ATCRBlocks.DENSE_BLOCK_OF_RED.get());
         blockModels.family(ATCRBlocks.RUINED_STONE.get()).stairs(ATCRBlocks.RUINED_STONE_STAIRS.get()).slab(ATCRBlocks.RUINED_STONE_SLAB.get()).wall(ATCRBlocks.RUINED_STONE_WALL.get());
@@ -90,16 +92,46 @@ public class ATCRModelProvider extends ModelProvider {
         blockModels.family(ATCRBlocks.RUINED_CRACKED_STONE_BRICKS.get()).stairs(ATCRBlocks.RUINED_CRACKED_STONE_BRICKS_STAIRS.get()).slab(ATCRBlocks.RUINED_CRACKED_STONE_BRICKS_SLAB.get()).wall(ATCRBlocks.RUINED_CRACKED_STONE_BRICKS_WALL.get());
         blockModels.createTrivialCube(ATCRBlocks.RUINED_CHISELED_STONE_BRICKS.get());
         createMultipartCable(blockModels, ATCRBlocks.RED_METAL_CABLE.get(), "block/red_metal_cable");
+        blockModels.family(ATCRBlocks.HARDENED_BRICKS.get()).stairs(ATCRBlocks.HARDENED_BRICKS_STAIRS.get()).slab(ATCRBlocks.HARDENED_BRICKS_SLAB.get()).wall(ATCRBlocks.HARDENED_BRICKS_WALL.get());
+
+        //TODO: make a family method that generates stairs, slabs and walls blockstates that use either texture_1 or textur_2
+        createTwoTexturesCubeBlock(ATCRBlocks.CRACKED_HARDENED_BRICKS.get(), blockModels, blockModels.modelOutput, "block/cracked_hardened_bricks");
+        // blockModels.family(ATCRBlocks.CRACKED_HARDENED_BRICKS.get()).stairs(ATCRBlocks.CRACKED_HARDENED_BRICKS_STAIRS.get()).slab(ATCRBlocks.CRACKED_HARDENED_BRICKS_SLAB.get()).wall(ATCRBlocks.CRACKED_HARDENED_BRICKS_WALL.get());
+        createTwoTexturesCubeBlock(ATCRBlocks.MOSSY_HARDENED_BRICKS.get(), blockModels, blockModels.modelOutput, "block/mossy_hardened_bricks");
+        // blockModels.family(ATCRBlocks.MOSSY_HARDENED_BRICKS.get()).stairs(ATCRBlocks.MOSSY_HARDENED_BRICKS_STAIRS.get()).slab(ATCRBlocks.MOSSY_HARDENED_BRICKS_SLAB.get()).wall(ATCRBlocks.MOSSY_HARDENED_BRICKS_WALL.get());
+
+        blockModels.family(ATCRBlocks.HARDENED_BRICKS_TILES.get()).stairs(ATCRBlocks.HARDENED_BRICKS_TILES_STAIRS.get()).slab(ATCRBlocks.HARDENED_BRICKS_TILES_SLAB.get()).wall(ATCRBlocks.HARDENED_BRICKS_TILES_WALL.get());
+        blockModels.family(ATCRBlocks.CRACKED_HARDENED_BRICKS_TILES.get()).stairs(ATCRBlocks.CRACKED_HARDENED_BRICKS_TILES_STAIRS.get()).slab(ATCRBlocks.CRACKED_HARDENED_BRICKS_TILES_SLAB.get()).wall(ATCRBlocks.CRACKED_HARDENED_BRICKS_TILES_WALL.get());
+        blockModels.family(ATCRBlocks.MOSSY_HARDENED_BRICKS_TILES.get()).stairs(ATCRBlocks.MOSSY_HARDENED_BRICKS_TILES_STAIRS.get()).slab(ATCRBlocks.MOSSY_HARDENED_BRICKS_TILES_SLAB.get()).wall(ATCRBlocks.MOSSY_HARDENED_BRICKS_TILES_WALL.get());
     }
 
     /*METHODS*/
-    public void createPoweredBlock(BlockModelGenerators blockModels, Block poweredBlock, TexturedModel.Provider provider, BiConsumer<Identifier, ModelInstance> modelOutput) {
+
+
+    public void createPoweredBlock(Block poweredBlock, BlockModelGenerators blockModels, TexturedModel.Provider provider, BiConsumer<Identifier, ModelInstance> modelOutput) {
         MultiVariant normalModel = plainVariant(provider.create(poweredBlock, modelOutput));
-        Material frontTexture = TextureMapping.getBlockTexture(poweredBlock, "_front_on");
-        Material topTexture = TextureMapping.getBlockTexture(poweredBlock, "_top_on");
-        MultiVariant litModel = plainVariant(provider.get(poweredBlock).updateTextures(textures ->
-                textures.put(TextureSlot.FRONT, frontTexture)).updateTextures(textures -> textures.put(TextureSlot.TOP, topTexture)).createWithSuffix(poweredBlock, "_on", modelOutput));
+        Material litFrontTexture = TextureMapping.getBlockTexture(poweredBlock, "_front_on");
+        Material litTopTexture = TextureMapping.getBlockTexture(poweredBlock, "_top_on");
+        MultiVariant litModel = plainVariant(provider.get(poweredBlock).updateTextures(textures -> textures.put(TextureSlot.FRONT, litFrontTexture)).updateTextures(textures -> textures.put(TextureSlot.TOP, litTopTexture)).createWithSuffix(poweredBlock, "_on", modelOutput));
         blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(poweredBlock).with(createBooleanModelDispatch(BlockStateProperties.LIT, litModel, normalModel)).with(ROTATION_HORIZONTAL_FACING));
+    }
+
+    /**
+     * Creates a block that has two textures of equal weight.
+     */
+    public void createTwoTexturesCubeBlock(Block block, BlockModelGenerators blockModels, BiConsumer<Identifier, ModelInstance> modelOutput, String path){
+        Material blockTexture1 = TextureMapping.getBlockTexture(block, "_1");
+        Material blockTexture2 = TextureMapping.getBlockTexture(block, "_2");
+        TextureMapping block1 = new TextureMapping().put(TextureSlot.ALL, blockTexture1);
+        TextureMapping block2 = new TextureMapping().put(TextureSlot.ALL, blockTexture2);
+
+        MultiVariant blockVariants = variants(
+                plainModel(ModelTemplates.CUBE_ALL.create(ModelLocationUtils.getModelLocation(block, "_1"), block1, modelOutput)),
+                plainModel(ModelTemplates.CUBE_ALL.create(ModelLocationUtils.getModelLocation(block, "_2"), block2, modelOutput))
+        );
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, blockVariants));
+        blockModels.registerSimpleItemModel(block, modelId(path + "_1"));
     }
 
     /**

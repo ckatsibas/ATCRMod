@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "atcrmod:block/hardened_bricks",
+    "side": "atcrmod:block/hardened_bricks",
+    "top": "atcrmod:block/hardened_bricks"
+  }
+}

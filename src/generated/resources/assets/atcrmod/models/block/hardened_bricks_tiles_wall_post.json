@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "atcrmod:block/hardened_bricks_tiles"
+  }
+}

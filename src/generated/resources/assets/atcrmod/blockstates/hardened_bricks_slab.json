@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "atcrmod:block/hardened_bricks_slab"
+    },
+    "type=double": {
+      "model": "atcrmod:block/hardened_bricks"
+    },
+    "type=top": {
+      "model": "atcrmod:block/hardened_bricks_slab_top"
+    }
+  }
+}

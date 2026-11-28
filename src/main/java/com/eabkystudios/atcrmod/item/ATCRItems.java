@@ -44,9 +44,13 @@ public class ATCRItems {
     public static final DeferredItem<Item> SILVER_ARMOR_CHESTPLATE = ITEMS.registerItem("silver_chestplate", properties -> new SilverArmorItem(properties.humanoidArmor(ATCRArmorMaterials.SILVER_ARMOR_MATERIAL, ArmorType.CHESTPLATE)));
     public static final DeferredItem<Item> SILVER_ARMOR_LEGGINGS = ITEMS.registerItem("silver_leggings", properties -> new SilverArmorItem(properties.humanoidArmor(ATCRArmorMaterials.SILVER_ARMOR_MATERIAL, ArmorType.LEGGINGS)));
     public static final DeferredItem<Item> SILVER_ARMOR_BOOTS = ITEMS.registerItem("silver_boots", properties -> new SilverArmorItem(properties.humanoidArmor(ATCRArmorMaterials.SILVER_ARMOR_MATERIAL, ArmorType.BOOTS)));
+
     /* RED */
     public static final DeferredItem<Item> RED_SHARD = ITEMS.registerSimpleItem("red_shard");
     public static final DeferredItem<Item> RED_METAL_INGOT = ITEMS.registerSimpleItem("red_metal_ingot");
+
+    // ?
+    public static final DeferredItem<Item> HARDENED_BRICK = ITEMS.registerSimpleItem("hardened_brick");
 
     /* TRAVELER ITEMS */
     public static final DeferredItem<Item> TRAVELER_SWORD = ITEMS.registerItem("traveler_sword", properties -> new Item(properties.sword(ToolMaterial.IRON, 2f, -2.5f)));
