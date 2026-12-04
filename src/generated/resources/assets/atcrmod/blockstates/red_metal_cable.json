@@ -3,6 +3,17 @@
     {
       "apply": {
         "model": "atcrmod:block/red_metal_cable/core"
+      },
+      "when": {
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/core_on"
+      },
+      "when": {
+        "lit": "true"
       }
     },
     {
@@ -10,6 +21,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_north"
       },
       "when": {
+        "lit": "false",
+        "north": "cable"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_north_on"
+      },
+      "when": {
+        "lit": "true",
         "north": "cable"
       }
     },
@@ -18,6 +39,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_north"
       },
       "when": {
+        "lit": "false",
+        "north": "machine"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_north_on"
+      },
+      "when": {
+        "lit": "true",
         "north": "machine"
       }
     },
@@ -26,6 +57,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_north"
       },
       "when": {
+        "lit": "false",
+        "north": "generator"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_north_on"
+      },
+      "when": {
+        "lit": "true",
         "north": "generator"
       }
     },
@@ -34,6 +75,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_south"
       },
       "when": {
+        "lit": "false",
+        "south": "cable"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_south_on"
+      },
+      "when": {
+        "lit": "true",
         "south": "cable"
       }
     },
@@ -42,6 +93,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_south"
       },
       "when": {
+        "lit": "false",
+        "south": "machine"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_south_on"
+      },
+      "when": {
+        "lit": "true",
         "south": "machine"
       }
     },
@@ -50,6 +111,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_south"
       },
       "when": {
+        "lit": "false",
+        "south": "generator"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_south_on"
+      },
+      "when": {
+        "lit": "true",
         "south": "generator"
       }
     },
@@ -58,6 +129,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_west"
       },
       "when": {
+        "lit": "false",
+        "west": "cable"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_west_on"
+      },
+      "when": {
+        "lit": "true",
         "west": "cable"
       }
     },
@@ -66,6 +147,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_west"
       },
       "when": {
+        "lit": "false",
+        "west": "machine"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_west_on"
+      },
+      "when": {
+        "lit": "true",
         "west": "machine"
       }
     },
@@ -74,6 +165,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_west"
       },
       "when": {
+        "lit": "false",
+        "west": "generator"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_west_on"
+      },
+      "when": {
+        "lit": "true",
         "west": "generator"
       }
     },
@@ -82,7 +183,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_east"
       },
       "when": {
-        "east": "cable"
+        "east": "cable",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_east_on"
+      },
+      "when": {
+        "east": "cable",
+        "lit": "true"
       }
     },
     {
@@ -90,7 +201,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_east"
       },
       "when": {
-        "east": "machine"
+        "east": "machine",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_east_on"
+      },
+      "when": {
+        "east": "machine",
+        "lit": "true"
       }
     },
     {
@@ -98,7 +219,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_east"
       },
       "when": {
-        "east": "generator"
+        "east": "generator",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_east_on"
+      },
+      "when": {
+        "east": "generator",
+        "lit": "true"
       }
     },
     {
@@ -106,6 +237,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_up"
       },
       "when": {
+        "lit": "false",
+        "up": "cable"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_up_on"
+      },
+      "when": {
+        "lit": "true",
         "up": "cable"
       }
     },
@@ -114,6 +255,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_up"
       },
       "when": {
+        "lit": "false",
+        "up": "machine"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_up_on"
+      },
+      "when": {
+        "lit": "true",
         "up": "machine"
       }
     },
@@ -122,6 +273,16 @@
         "model": "atcrmod:block/red_metal_cable/arm_up"
       },
       "when": {
+        "lit": "false",
+        "up": "generator"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_up_on"
+      },
+      "when": {
+        "lit": "true",
         "up": "generator"
       }
     },
@@ -130,7 +291,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_down"
       },
       "when": {
-        "down": "cable"
+        "down": "cable",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_down_on"
+      },
+      "when": {
+        "down": "cable",
+        "lit": "true"
       }
     },
     {
@@ -138,7 +309,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_down"
       },
       "when": {
-        "down": "machine"
+        "down": "machine",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_down_on"
+      },
+      "when": {
+        "down": "machine",
+        "lit": "true"
       }
     },
     {
@@ -146,7 +327,17 @@
         "model": "atcrmod:block/red_metal_cable/arm_down"
       },
       "when": {
-        "down": "generator"
+        "down": "generator",
+        "lit": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "atcrmod:block/red_metal_cable/arm_down_on"
+      },
+      "when": {
+        "down": "generator",
+        "lit": "true"
       }
     }
   ]

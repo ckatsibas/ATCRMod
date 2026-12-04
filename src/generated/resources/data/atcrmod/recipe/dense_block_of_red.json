@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "red",
+  "key": {
+    "A": "atcrmod:cluster_of_red"
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "result": {
+    "id": "atcrmod:dense_block_of_red"
+  }
+}

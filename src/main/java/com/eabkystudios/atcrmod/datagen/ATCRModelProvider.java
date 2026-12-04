@@ -157,12 +157,18 @@ public class ATCRModelProvider extends ModelProvider {
     }
 
     /**
-     * Generates a multipart blockstate for the cable and registers its item model.
-     * The core model is always applied; each directional arm is applied when the
-     * corresponding blockstate property is {@link ConnectorType#CABLE}, {@link ConnectorType#MACHINE} or {@link ConnectorType#GENERATOR}.
+     * Creates a multipart blockstate for the cable. The core is selected by the {@link BlockStateProperties#LIT} property, and each directional arm is added
+     * when its connector property is not {@link ConnectorType#NONE}. Each arm's model is also selected according to the lit state.
+     *
+     * @param blockModels generator receiving the blockstate and item model
+     * @param block the cable block
+     * @param path model path prefix, such as {@code "block/red_metal_cable"}
      */
     private void createMultipartCable(BlockModelGenerators blockModels, Block block, String path) {
-        var multipart = MultiPartGenerator.multiPart(block).with(plainVariant(modelId(path + "/core")));
+        var multipart = MultiPartGenerator.multiPart(block);
+
+        multipart.with(new ConditionBuilder().term(BlockStateProperties.LIT, false).build(), plainVariant(modelId(path + "/core")));
+        multipart.with(new ConditionBuilder().term(BlockStateProperties.LIT, true).build(), plainVariant(modelId(path + "/core_on")));
 
         addCableParts(multipart, RedMetalCableBlock.NORTH, path, "north");
         addCableParts(multipart, RedMetalCableBlock.SOUTH, path, "south");
@@ -177,13 +183,14 @@ public class ATCRModelProvider extends ModelProvider {
 
 
     /**
-     * Adds one conditional arm to a multipart blockstate. The arm is included
-     * when the given direction property has any value besides {@link ConnectorType#NONE}.
+     * Adds the unlit and lit variants of a directional cable arm. An arm is added when the connector property is not
+     * {@link ConnectorType#NONE}. Its model is chosen using {@link BlockStateProperties#LIT}.
      *
-     * @param generator the multipart blockstate generator to add the arm to.
-     * @param property the blockstate property corresponding to the arm's direction.
-     * @param path for the arms' model identifiers.
-     * @param direction the direction name used in the arm model path, such as{@code "north"} for {@code block/cable/arm_north}.
+     * @param generator multipart blockstate generator to add the arm conditions to
+     * @param property blockstate property for this direction
+     * @param path model path prefix, such as {@code "block/red_metal_cable"}
+     * @param direction direction name used in the arm model paths, such as
+     *                  {@code "north"}
      */
     private void addCableParts(MultiPartGenerator generator, EnumProperty<ConnectorType> property, String path, String direction) {
         for (ConnectorType connectorType : ConnectorType.values()) {
@@ -191,7 +198,8 @@ public class ATCRModelProvider extends ModelProvider {
                 continue;
             }
 
-            generator.with(new ConditionBuilder().term(property, connectorType).build(), plainVariant(modelId(path + "/arm_" + direction)));
+            generator.with(new ConditionBuilder().term(property, connectorType).term(BlockStateProperties.LIT, false).build(), plainVariant(modelId(path + "/arm_" + direction)));
+            generator.with(new ConditionBuilder().term(property, connectorType).term(BlockStateProperties.LIT, true).build(), plainVariant(modelId(path + "/arm_" + direction + "_on")));
         }
     }
 

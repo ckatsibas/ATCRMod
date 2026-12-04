@@ -36,6 +36,8 @@ public class ATCREntityLootTableProvider extends EntityLootSubProvider {
 
         //TODO: Deer dtops antlers, meat and maybe fur?
         add(ATCREntities.DEER.get(), LootTable.lootTable());
+
+        add(ATCREntities.NECROMANCER.get(), LootTable.lootTable());
     }
 
     @Override

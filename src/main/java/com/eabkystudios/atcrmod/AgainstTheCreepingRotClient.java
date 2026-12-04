@@ -1,11 +1,13 @@
 package com.eabkystudios.atcrmod;
 
+import com.eabkystudios.atcrmod.entity.ATCRAttributes;
 import com.eabkystudios.atcrmod.entity.ATCREntities;
 import com.eabkystudios.atcrmod.entity.client.ATCRModelLayerLocations;
 import com.eabkystudios.atcrmod.entity.client.Deer.DeerModel;
 import com.eabkystudios.atcrmod.entity.client.Deer.DeerRenderer;
 import com.eabkystudios.atcrmod.entity.client.LostTraveler.LostTravelerModel;
 import com.eabkystudios.atcrmod.entity.client.LostTraveler.LostTravelerRenderer;
+import com.eabkystudios.atcrmod.entity.client.Necromancer.NecromancerRenderer;
 import com.eabkystudios.atcrmod.item.ATCRItems;
 import com.eabkystudios.atcrmod.item.client.SteelArmorRenderer;
 import com.eabkystudios.atcrmod.keymapping.ATCRKeyMappings;
@@ -16,6 +18,7 @@ import com.google.common.base.Suppliers;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -32,6 +35,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import org.slf4j.Logger;
 
@@ -57,22 +61,13 @@ public class AgainstTheCreepingRotClient {
     static void onClientSetup(FMLClientSetupEvent event) {
         EntityRenderers.register(ATCREntities.LOST_TRAVELER.get(), LostTravelerRenderer::new);
         EntityRenderers.register(ATCREntities.DEER.get(), DeerRenderer::new);
+        EntityRenderers.register(ATCREntities.NECROMANCER.get(), NecromancerRenderer::new);
     }
 
     @SubscribeEvent
-    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(ATCRModelLayerLocations.LOST_TRAVELER, LostTravelerModel::createBodyLayer);
-        event.registerLayerDefinition(ATCRModelLayerLocations.DEER, DeerModel::createBodyLayer);
-    }
-
-
-    @SubscribeEvent
-    public static void registeredKeyMappings(RegisterKeyMappingsEvent event){
-        event.register(ATCRKeyMappings.PRESS_CREATE_LIFE.get());
-    }
-
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(ATCRMenuTypes.POWERED_FURNACE_MENU.get(), PoweredFurnaceScreen::new);
+    public static void modifyDefaultAttributes(EntityAttributeModificationEvent event) {
+        if (!event.has(EntityType.PLAYER, ATCRAttributes.HOLY_AURA)) {
+            event.add(EntityType.PLAYER, ATCRAttributes.HOLY_AURA, 0.0);
+        }
     }
 }

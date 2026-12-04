@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cluster_of_red": {
+      "conditions": {
+        "items": [
+          {
+            "items": "atcrmod:cluster_of_red"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "atcrmod:dense_block_of_red"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cluster_of_red"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "atcrmod:dense_block_of_red"
+    ]
+  }
+}

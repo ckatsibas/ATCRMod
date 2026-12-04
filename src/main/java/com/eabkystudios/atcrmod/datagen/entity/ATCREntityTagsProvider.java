@@ -17,6 +17,7 @@ public class ATCREntityTagsProvider extends EntityTypeTagsProvider
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         tag(EntityTypeTags.UNDEAD)
-                .add(ATCREntities.LOST_TRAVELER.get());
+                .add(ATCREntities.LOST_TRAVELER.get())
+                .add(ATCREntities.NECROMANCER.get());
     }
 }

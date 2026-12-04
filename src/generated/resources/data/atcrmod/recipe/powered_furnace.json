@@ -4,7 +4,7 @@
   "group": "powered_blocks",
   "key": {
     "A": "atcrmod:battery_basic",
-    "B": "minecraft:bricks",
+    "B": "atcrmod:hardened_bricks",
     "F": "minecraft:furnace",
     "S": "atcrmod:steel_block"
   },

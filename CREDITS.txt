@@ -14,6 +14,7 @@ The textures for grassy cobblestone are form https://github.com/Futureazoo/Textu
 "Heart Of Ruinous Rot" base texture from "artifact_heart_mechanism.png" by malcolmriley at https://github.com/malcolmriley/unused-textures - License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 "Powered Machines" brick texture from "device_smelter" by malcolmriley at https://github.com/malcolmriley/unused-textures - License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 "Hardened Bricks" and variants texture from "sturdy_bricks" and variants by malcolmriley at https://github.com/malcolmriley/unused-textures - License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+(TEMP) "Necromancer" base model and texture from “Necromancer dungeons” by @mucuk — https://blockbenchworkshop.com/model/mucuk/necromancer-dungeons“Necromancer dungeons” by @mucuk — https://blockbenchworkshop.com/model/mucuk/necromancer-dungeons
 
 CODE:
 Most code from Kaupenjoe's NeoForge Modding Tutorials at https://github.com/Tutorials-By-Kaupenjoe/NeoForge-Tutorial-26.X - License: MIT

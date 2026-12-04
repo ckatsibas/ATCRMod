@@ -6,9 +6,16 @@ import com.eabkystudios.atcrmod.data.ATCRDataComponents;
 import com.eabkystudios.atcrmod.data.custom.DeathlessAmuletProtection;
 import com.eabkystudios.atcrmod.entity.ATCRAttributes;
 import com.eabkystudios.atcrmod.entity.ATCREntities;
+import com.eabkystudios.atcrmod.entity.client.ATCRModelLayerLocations;
+import com.eabkystudios.atcrmod.entity.client.Deer.DeerModel;
+import com.eabkystudios.atcrmod.entity.client.LostTraveler.LostTravelerModel;
 import com.eabkystudios.atcrmod.entity.custom.DeerEntity;
 import com.eabkystudios.atcrmod.entity.custom.LostTravelerEntity;
+import com.eabkystudios.atcrmod.entity.custom.NecromancerEntity;
 import com.eabkystudios.atcrmod.item.ATCRItems;
+import com.eabkystudios.atcrmod.keymapping.ATCRKeyMappings;
+import com.eabkystudios.atcrmod.menu.ATCRMenuTypes;
+import com.eabkystudios.atcrmod.menu.custom.PoweredFurnaceScreen;
 import com.eabkystudios.atcrmod.networking.ClientPayloadHandler;
 import com.eabkystudios.atcrmod.networking.packet.SummonEntityPacketC2S;
 import net.minecraft.world.entity.*;
@@ -19,6 +26,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -47,24 +57,36 @@ public class ATCRRegisterEvents {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ATCREntities.LOST_TRAVELER.get(), LostTravelerEntity.createAttributes().build());
         event.put(ATCREntities.DEER.get(), DeerEntity.createAttributes().build());
-    }
-
-    @SubscribeEvent
-    public static void modifyDefaultAttributes(EntityAttributeModificationEvent event) {
-        if (!event.has(EntityType.PLAYER, ATCRAttributes.HOLY_AURA)) {
-            event.add(EntityType.PLAYER, ATCRAttributes.HOLY_AURA, 0.0);
-        }
+        event.put(ATCREntities.NECROMANCER.get(), NecromancerEntity.createAttributes().build());
     }
 
     @SubscribeEvent
     public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
         event.register(ATCREntities.LOST_TRAVELER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
         event.register(ATCREntities.DEER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
+        event.register(ATCREntities.NECROMANCER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.WORLD_SURFACE, Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.OR);
     }
 
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event){
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ATCRBlockEntities.POWERED_FURNACE_BE.get(), (furnace, side) -> furnace.getEnergyHandler());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, ATCRBlockEntities.RED_METAL_CABLE_BE.get(), (cable, side) -> cable.getEnergyHandler());
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(ATCRModelLayerLocations.LOST_TRAVELER, LostTravelerModel::createBodyLayer);
+        event.registerLayerDefinition(ATCRModelLayerLocations.DEER, DeerModel::createBodyLayer);
+    }
+
+
+    @SubscribeEvent
+    public static void registeredKeyMappings(RegisterKeyMappingsEvent event){
+        event.register(ATCRKeyMappings.PRESS_CREATE_LIFE.get());
+    }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ATCRMenuTypes.POWERED_FURNACE_MENU.get(), PoweredFurnaceScreen::new);
     }
 }

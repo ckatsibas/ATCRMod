@@ -62,7 +62,7 @@ public class ATCRRecipeProvider extends RecipeProvider {
 
         List<ItemLike> STEEL_SMELTABLES = List.of(Items.IRON_INGOT);
 
-        //TODO: change to only accept coal based items as fuel
+        //TODO: will move recipe to the infuser
         oreBlasting(STEEL_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ATCRItems.STEEL_INGOT.get(), 0.2f, 100, "steel");
 
         /*MISC*/
@@ -112,7 +112,7 @@ public class ATCRRecipeProvider extends RecipeProvider {
                 .pattern("BAB")
                 .pattern("BFB")
                 .pattern("SSS")
-                .define('B', Blocks.BRICKS)
+                .define('B', ATCRBlocks.HARDENED_BRICKS)
                 .define('A', ATCRItems.BATTERY_BASIC)
                 .define('F', Blocks.FURNACE)
                 .define('S', ATCRBlocks.STEEL_BLOCK)
@@ -127,6 +127,15 @@ public class ATCRRecipeProvider extends RecipeProvider {
                 .pattern("AAA")
                 .define('A', ATCRItems.RED_SHARD.get())
                 .unlockedBy(getHasName(ATCRItems.RED_SHARD.get()), has(ATCRItems.RED_SHARD))
+                .group("red")
+                .save(output);
+
+        shaped(RecipeCategory.BUILDING_BLOCKS, ATCRBlocks.DENSE_BLOCK_OF_RED.get())
+                .pattern("AAA")
+                .pattern("AAA")
+                .pattern("AAA")
+                .define('A', ATCRBlocks.CLUSTER_OF_RED.get())
+                .unlockedBy(getHasName(ATCRBlocks.CLUSTER_OF_RED.get()), has(ATCRBlocks.CLUSTER_OF_RED))
                 .group("red")
                 .save(output);
     }

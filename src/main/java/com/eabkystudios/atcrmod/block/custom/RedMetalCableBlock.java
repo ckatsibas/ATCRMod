@@ -16,6 +16,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -37,7 +39,6 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     public static final EnumProperty<ConnectorType> UP = EnumProperty.create("up", ConnectorType.class);
     public static final EnumProperty<ConnectorType> DOWN = EnumProperty.create("down", ConnectorType.class);
     public static final int CAPACITY = 1000;
-
     private static final VoxelShape CORE = Shapes.box(0.375, 0.375, 0.375, 0.625, 0.625, 0.625);
     private static final VoxelShape ARM_NORTH = Shapes.box(0.375, 0.375, 0.0, 0.625, 0.625, 0.5);
     private static final VoxelShape ARM_SOUTH = Shapes.box(0.375, 0.375, 0.5, 0.625, 0.625, 1.0);
@@ -45,12 +46,15 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     private static final VoxelShape ARM_EAST = Shapes.box(0.5, 0.375, 0.375, 1.0, 0.625, 0.625);
     private static final VoxelShape ARM_DOWN = Shapes.box(0.375, 0.0, 0.375, 0.625, 0.5, 0.625);
     private static final VoxelShape ARM_UP = Shapes.box(0.375, 0.5, 0.375, 0.625, 1.0, 0.625);
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
+
 
     public RedMetalCableBlock(Properties properties) {
         super(properties);
 
         registerDefaultState(defaultBlockState()
                 .setValue(WATERLOGGED, false)
+                .setValue(LIT, false)
                 .setValue(NORTH, ConnectorType.NONE)
                 .setValue(SOUTH, ConnectorType.NONE)
                 .setValue(EAST, ConnectorType.NONE)
@@ -67,11 +71,7 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
 
     @Nullable
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
-            Level level,
-            BlockState state,
-            BlockEntityType<T> type
-    ) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (level.isClientSide()) {
             return null;
         }
@@ -87,14 +87,9 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
+        BlockState state = updateConnectionProperties(level, pos, defaultBlockState());
 
-        BlockState state = updateConnectionProperties(
-                level, pos, defaultBlockState()
-        );
-
-        return state.setValue(
-                WATERLOGGED,
-                level.getFluidState(pos).getType() == Fluids.WATER
+        return state.setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER
         );
     }
 
@@ -109,12 +104,8 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
         };
     }
 
-    //TODO: make it so it returns enum type based on data component of the block not had coded blockstates
-    private static ConnectorType getConnectorType(
-            Level level,
-            BlockPos neighborPos,
-            Direction sideOfNeighbor
-    ) {
+    //TODO: make it so it returns enum type based on data component of the block not hard coded blockstates
+    private static ConnectorType getConnectorType(Level level, BlockPos neighborPos, Direction sideOfNeighbor) {
         BlockState neighborState = level.getBlockState(neighborPos);
 
         if (neighborState.getBlock() instanceof RedMetalCableBlock) {
@@ -130,11 +121,7 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
         }
 
         // Optional: recognize any block that exposes an energy capability.
-        if (level.getCapability(
-                Capabilities.Energy.BLOCK,
-                neighborPos,
-                sideOfNeighbor
-        ) != null) {
+        if (level.getCapability(Capabilities.Energy.BLOCK, neighborPos, sideOfNeighbor) != null) {
             return ConnectorType.MACHINE;
         }
 
@@ -142,24 +129,11 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     }
 
 
-    private static BlockState updateConnectionProperties(
-            Level level,
-            BlockPos pos,
-            BlockState state
-    ) {
+    private static BlockState updateConnectionProperties(Level level, BlockPos pos, BlockState state) {
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
-
-            ConnectorType connectorType = getConnectorType(
-                    level,
-                    neighborPos,
-                    direction.getOpposite()
-            );
-
-            state = state.setValue(
-                    propertyFor(direction),
-                    connectorType
-            );
+            ConnectorType connectorType = getConnectorType(level, neighborPos, direction.getOpposite());
+            state = state.setValue(propertyFor(direction), connectorType);
         }
 
         return state;
@@ -184,12 +158,7 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    public VoxelShape getShape(
-            BlockState state,
-            BlockGetter level,
-            BlockPos pos,
-            CollisionContext context
-    ) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = CORE;
 
         if (state.getValue(NORTH) != ConnectorType.NONE)
@@ -209,17 +178,13 @@ public class RedMetalCableBlock extends Block implements SimpleWaterloggedBlock,
     }
 
     @Override
-    protected void createBlockStateDefinition(
-            StateDefinition.Builder<Block, BlockState> builder
-    ) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(WATERLOGGED, NORTH, SOUTH, EAST, WEST, UP, DOWN);
+        builder.add(WATERLOGGED, LIT, NORTH, SOUTH, EAST, WEST, UP, DOWN);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED)
-                ? Fluids.WATER.getSource(false)
-                : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 }

@@ -1,5 +1,6 @@
 package com.eabkystudios.atcrmod.block.entity.block;
 
+import com.eabkystudios.atcrmod.block.custom.AbstractPoweredBlock;
 import com.eabkystudios.atcrmod.block.custom.RedMetalCableBlock;
 import com.eabkystudios.atcrmod.block.entity.ATCRBlockEntities;
 import com.eabkystudios.atcrmod.block.resources.RedEnergy;
@@ -80,6 +81,7 @@ public class RedMetalCableBlockEntity extends BlockEntity {
 
             if (accepted > 0) {
                 energy.extractEnergy(accepted, false);
+                level.setBlockAndUpdate(pos, state.setValue(RedMetalCableBlock.LIT, true));
             }
         }
     }
